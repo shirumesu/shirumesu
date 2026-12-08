@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="293" height="212" viewBox="0 0 293 212" role="img" aria-label="羽衣 bot">
+<svg xmlns="http://www.w3.org/2000/svg" width="293" height="128" viewBox="0 0 293 128" role="img" aria-label="此处留白 — 想好放什么之前，先空着">
   <style>
     .drift { animation: drift 22s ease-in-out infinite; }
     .drift2 { animation: drift2 28s ease-in-out infinite; }
@@ -37,17 +37,15 @@
     </filter>
     
   </defs>
-  <clipPath id="tm"><rect x="8" y="4" width="277" height="204" rx="8"/></clipPath>
-  <g clip-path="url(#tm)">
-    <rect x="8" y="4" width="277" height="204" fill="#FAFCFB"/><rect x="8" y="4" width="277" height="204" fill="url(#wash)"/>
+  <clipPath id="tvblank"><rect x="8" y="4" width="277" height="120" rx="8"/></clipPath>
+  <g clip-path="url(#tvblank)">
+    <rect x="8" y="4" width="277" height="120" fill="#FAFCFB"/><rect x="8" y="4" width="277" height="120" fill="url(#wash)"/>
     
   </g>
-  <rect x="8.5" y="4.5" width="276" height="203" rx="7.5" fill="none" stroke="#1F3A4A" stroke-opacity=".1"/>
-  <rect x="9.5" y="5.5" width="274" height="201" rx="6.5" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
-  <g transform="translate(35 24)"><path d="M14 40C16 26 24 12 40 6C39 20 32 32 17 38Z" fill="none" stroke="#177F98" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 44 34 14M22 28 29 29M26 22 33 22M18 34 24 35" stroke="#177F98" stroke-width="1.4" stroke-linecap="round"/></g>
-  <text x="35" y="100" font-size="20" fill="#1F3A4A" data-w="m">羽衣 bot</text>
-  <text x="35" y="134" font-size="15" fill="#1F3A4A" data-maxw="234" fill-opacity=".86">基于 Nonebot 的 QQ 机器人</text>
-  <text x="35" y="158" font-size="15" fill="#1F3A4A" data-maxw="234" fill-opacity=".86">搜图、订阅、彩云续写……</text>
-  <text x="35" y="190" font-size="12" fill="#1F3A4A" letter-spacing="0.5" fill-opacity=".7">Python</text>
-  <text x="258" y="190" font-size="12" fill="#177F98" text-anchor="end">↗</text>
+  <rect x="8.5" y="4.5" width="276" height="119" rx="7.5" fill="none" stroke="#1F3A4A" stroke-opacity=".1"/>
+  <rect x="9.5" y="5.5" width="274" height="117" rx="6.5" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+  <rect x="18.5" y="14.5" width="256" height="99" rx="5" fill="none" stroke="#1F3A4A" stroke-opacity=".2" stroke-dasharray="4 4"/>
+  <text x="146.5" y="46" font-size="12" fill="#177F98" data-w="m" text-anchor="middle" letter-spacing="2">TBD</text>
+  <text x="146.5" y="78" font-size="20" fill="#1F3A4A" data-w="m" text-anchor="middle">此处留白</text>
+  <text x="146.5" y="102" font-size="12" fill="#1F3A4A" text-anchor="middle" fill-opacity=".7">想好放什么之前，先空着</text>
 </svg>

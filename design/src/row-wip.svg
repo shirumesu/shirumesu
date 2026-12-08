@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="293" height="212" viewBox="0 0 293 212" role="img" aria-label="Neo-pot">
+<svg xmlns="http://www.w3.org/2000/svg" width="293" height="128" viewBox="0 0 293 128" role="img" aria-label="在做了在做了 — 下一个坑，挖掘中">
   <style>
     .drift { animation: drift 22s ease-in-out infinite; }
     .drift2 { animation: drift2 28s ease-in-out infinite; }
@@ -37,17 +37,15 @@
     </filter>
     
   </defs>
-  <clipPath id="tm"><rect x="8" y="4" width="277" height="204" rx="8"/></clipPath>
-  <g clip-path="url(#tm)">
-    <rect x="8" y="4" width="277" height="204" fill="#FAFCFB"/><rect x="8" y="4" width="277" height="204" fill="url(#wash)"/>
+  <clipPath id="tvwip"><rect x="8" y="4" width="277" height="120" rx="8"/></clipPath>
+  <g clip-path="url(#tvwip)">
+    <rect x="8" y="4" width="277" height="120" fill="#FAFCFB"/><rect x="8" y="4" width="277" height="120" fill="url(#wash)"/>
     
   </g>
-  <rect x="8.5" y="4.5" width="276" height="203" rx="7.5" fill="none" stroke="#1F3A4A" stroke-opacity=".1"/>
-  <rect x="9.5" y="5.5" width="274" height="201" rx="6.5" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
-  <image href="@img/neopot-icon.webp" x="35" y="26" width="44" height="44"/>
-  <text x="35" y="100" font-size="20" fill="#1F3A4A" data-w="m">Neo-pot</text>
-  <text x="35" y="134" font-size="15" fill="#1F3A4A" data-maxw="234" fill-opacity=".86">pot-desktop 的现代化重构</text>
-  <text x="35" y="158" font-size="15" fill="#1F3A4A" data-maxw="234" fill-opacity=".86">划词翻译 + OCR，跨平台</text>
-  <text x="35" y="190" font-size="12" fill="#1F3A4A" letter-spacing="0.5" fill-opacity=".7">TypeScript</text>
-  <text x="258" y="190" font-size="12" fill="#177F98" text-anchor="end">↗</text>
+  <rect x="8.5" y="4.5" width="276" height="119" rx="7.5" fill="none" stroke="#1F3A4A" stroke-opacity=".1"/>
+  <rect x="9.5" y="5.5" width="274" height="117" rx="6.5" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+  <rect x="18.5" y="14.5" width="256" height="99" rx="5" fill="none" stroke="#1F3A4A" stroke-opacity=".2" stroke-dasharray="4 4"/>
+  <text x="146.5" y="46" font-size="12" fill="#177F98" data-w="m" text-anchor="middle" letter-spacing="2">COMING SOON</text>
+  <text x="146.5" y="78" font-size="20" fill="#1F3A4A" data-w="m" text-anchor="middle">在做了在做了</text>
+  <text x="146.5" y="102" font-size="12" fill="#1F3A4A" text-anchor="middle" fill-opacity=".7">下一个坑，挖掘中</text>
 </svg>

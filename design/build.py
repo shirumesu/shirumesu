@@ -344,6 +344,10 @@ def main():
     if not only or "worker" in only:
         build_worker()
     OUT.mkdir(exist_ok=True)
+    if not only:  # a full build mirrors src/, so a card dropped from compose.py leaves no stale output
+        for stale in sorted({p.name for p in OUT.glob("*.svg")} - {p.name for p in SRC.glob("*.svg")}):
+            (OUT / stale).unlink()
+            print(f"{stale:28s} removed")
     for src in sorted(SRC.glob("*.svg")):
         if only and src.stem not in only:
             continue

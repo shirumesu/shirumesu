@@ -45,7 +45,7 @@ DARK_MAP = [
 ]
 META, BODY, HEAD, DISP = 12, 15, 20, 32
 SOFT = ".7"  # secondary text opacity (4.7:1 on paper, AA for 12px meta text)
-LAST_UPDATED = "2026.11.11 Wed."
+LAST_UPDATED = "2026.12.08 Tue."
 
 STYLE = """<style>
     .drift { animation: drift 22s ease-in-out infinite; }
@@ -475,41 +475,34 @@ def projects():
     p.append(T(w2 - 32, 270, META, "↗", SEA, anchor="end"))
     svg("proj-libtorrent", w2, h1, "melon_libtorrent — MelonBanG 的下载引擎", "\n  ".join(p))
 
-    # row 2: three mid projects
-    feather = (f'<path d="M14 40C16 26 24 12 40 6C39 20 32 32 17 38Z" fill="none" stroke="{SEA}" stroke-width="1.6" stroke-linejoin="round"/>'
-               f'<path d="M10 44 34 14M22 28 29 29M26 22 33 22M18 34 24 35" stroke="{SEA}" stroke-width="1.4" stroke-linecap="round"/>')
+    # row 2: three mid projects, each led by a 44px icon in the text column
+    ix, iy = 35, 26
     mids = [
-        ("uibot", "羽衣 bot", f'<g transform="translate(28 24)">{feather}</g>', "基于 Nonebot 的 QQ 机器人", "搜图、订阅、彩云续写……", "Python", 0),
-        ("neopot", "Neo-pot", '<image href="@img/neopot-icon.webp" x="28" y="26" width="44" height="44"/>', "pot-desktop 的现代化重构", "划词翻译 + OCR，跨平台", "TypeScript", 1),
-        ("arubox", "arubox", '<image href="@img/arubox-icon.svg" x="28" y="26" width="44" height="44"/>', "托盘常驻的个人工具箱", "桌面整理・启动器・截图・翻译", "Go · TypeScript · macOS / Win", 2),
+        ("arubox", "arubox", f'<image href="@img/arubox-icon.svg" x="{ix}" y="{iy}" width="44" height="44"/>',
+         "托盘常驻的个人工具箱", "桌面整理・启动器・截图・翻译", "Go · TypeScript · macOS / Win"),
+        ("yoakari", "yoakari", sakura(ix + 22, iy + 22),
+         "柔和的樱色 Astro 博客主题", "杜撰录在用・樱花飘落・写作室", "TypeScript · Astro · Svelte"),
+        ("sumistack", "Sumistack", f'<image href="@img/sumistack-icon.webp" x="{ix}" y="{iy}" width="44" height="44"/>',
+         "Codex / Claude Code 的 Skills", "外加放在项目外面的记忆库", "JavaScript · Skills · MCP"),
     ]
     h2 = 212
-    for key, name, icon, d1, d2, meta, i in mids:
-        x0 = 8
-        p = [tile("tm", x0, TH, 293 - 16, h2 - 2 * TH)]
-        p.append(icon.replace('x="28"', f'x="{x0 + 27}"').replace("translate(28 ", f"translate({x0 + 27} "))
-        p.append(T(x0 + 27, 100, HEAD, name, INK, "m"))
-        p.append(T(x0 + 27, 134, BODY, d1, INK, op=".86", maxw=234))
-        p.append(T(x0 + 27, 158, BODY, d2, INK, op=".86", maxw=234))
-        p.append(T(x0 + 27, 190, META, meta, INK, op=SOFT, ls=.5))
-        p.append(T(x0 + 250, 190, META, "↗", SEA, anchor="end"))
-        svg(f"proj-{key}", 293, h2, name, "\n  ".join(p))
+    for key, name, icon, d1, d2, meta in mids:
+        p = [tile("tm", 8, TH, 293 - 16, h2 - 2 * TH), icon]
+        p.append(T(ix, 100, HEAD, name, INK, "m"))
+        p.append(T(ix, 134, BODY, d1, INK, op=".86", maxw=234))
+        p.append(T(ix, 158, BODY, d2, INK, op=".86", maxw=234))
+        p.append(T(ix, 190, META, meta, INK, op=SOFT, ls=.5, maxw=200))
+        p.append(T(258, 190, META, "↗", SEA, anchor="end"))
+        svg(f"proj-{key}", 293, h2, f"{name} — {d1}", "\n  ".join(p))
 
-    # row 3: three small · row 4: two compact
-    smalls = [("gptize", "GPTize", "好玩", "让文本变成 GPT 一样味大。"), ("antianime", "反二次元许可证", "好玩", "二次元完蛋了喵！")]
+    # row 3: two vacant slots around the ad slot · row 4: two compact
     h3 = 128
-    for i, (key, name, cat, desc) in enumerate(smalls):
-        x0 = 8
-        p = [tile("tsm", x0, TH, 293 - 16, h3 - 2 * TH)]
-        p.append(T(x0 + 23, 36, META, cat, INK, op=SOFT, ls=2))
-        p.append(T(x0 + 254, 36, META, "↗", SEA, anchor="end"))
-        p.append(T(x0 + 23, 76, HEAD, name, INK, "m", maxw=236))
-        p.append(T(x0 + 23, 104, BODY, desc, INK, op=".86", maxw=236))
-        svg(f"row-{key}", 293, h3, f"{name} — {desc}", "\n  ".join(p))
+    vacant("wip", h3, "COMING SOON", "在做了在做了", "下一个坑，挖掘中")
     ad_slot(h3)
+    vacant("blank", h3, "TBD", "此处留白", "想好放什么之前，先空着")
     mods = [("sharespire", "ShareTheSpire2", "杀戮尖塔 2 物品共享模组"), ("shopsts2", "Shop-Enhancement-STS2", "杀戮尖塔 2 商店体验增强模组")]
     h4 = 84
-    for i, (key, name, desc) in enumerate(mods):
+    for key, name, desc in mods:
         x0 = 8
         p = [tile("tmo", x0, TH, 440 - 16, h4 - 2 * TH)]
         p.append(T(x0 + 23, 37, META, "MOD · 非原创", INK, op=SOFT, ls=2))
@@ -517,6 +510,30 @@ def projects():
         p.append(T(x0 + 400, 64, META, desc, INK, op=SOFT, anchor="end", maxw=180))
         p.append(T(x0 + 400, 37, META, "↗", SEA, anchor="end"))
         svg(f"row-{key}", 440, h4, f"{name} — {desc}", "\n  ".join(p))
+
+
+def sakura(cx, cy):
+    """yoakari has no logo, so its card draws a cherry blossom in the theme's own sakura pink
+    (OKLCH hue 355), the way the other cards keep their app icons' colours. A loose petal
+    drifts off to the right."""
+    petal = "M0 0C-7-5-9-13-5-18L0-15.5 5-18C9-13 7-5 0 0Z"
+    blossom = "".join(f'<path d="{petal}" transform="rotate({a})"/>' for a in range(0, 360, 72))
+    return (f'<g fill="#EAA7C0" stroke="#DF84A8" stroke-width="1" stroke-linejoin="round">'
+            f'<g transform="translate({cx} {cy}) rotate(-12)">{blossom}<circle r="2.8" fill="#BF5884" stroke="none"/></g>'
+            f'<path d="{petal}" transform="translate({cx + 30} {cy - 8}) rotate(130) scale(.42)"/></g>')
+
+
+def vacant(key, h, tag, title, note):
+    """Empty slot waiting for a project: a dashed frame with one centred line, kept quieter
+    than the ad slot it flanks."""
+    cx, ih = 146.5, h - 2 * TH
+    p = [tile(f"tv{key}", 8, TH, 293 - 16, ih)]
+    p.append(f'<rect x="18.5" y="{TH + 10.5}" width="256" height="{ih - 21}" rx="5" fill="none" '
+             f'stroke="{INK}" stroke-opacity=".2" stroke-dasharray="4 4"/>')
+    p.append(T(cx, 46, META, tag, SEA, "m", "middle", ls=2))
+    p.append(T(cx, 78, HEAD, title, INK, "m", "middle"))
+    p.append(T(cx, 102, META, note, INK, op=SOFT, anchor="middle"))
+    svg(f"row-{key}", 293, h, f"{title} — {note}", "\n  ".join(p))
 
 
 def ad_slot(h):
