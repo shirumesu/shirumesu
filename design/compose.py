@@ -407,8 +407,13 @@ def about():
     p.append(note(418, 180, 142, 62, 3, op=".55"))
     p.append(f'<g transform="rotate(3 489 211)">{T(430, 205, META, "The truth shall make", ON_SUN, "m")}{T(430, 221, META, "you free.", ON_SUN, "m")}'
              f'{T(548, 236, META, "John 8:32", ON_SUN, op=SOFT, anchor="end")}</g>')
-    # animated photo (konata.webp, pre-cropped to this slice), full bleed
-    p.append(f'<g clip-path="url(#ph)"><image href="@img/konata.webp" x="595" y="1" width="277" height="402" preserveAspectRatio="xMidYMid slice"/><rect x="595" y="1" width="277" height="402" fill="url(#phFade)"/></g>')
+    # animated photo (konata.webp, pre-cropped to this slice), full bleed.
+    # Mobile browsers advance an animated image inside an SVG-as-<img> without repainting it: only
+    # areas another animation dirties show the new frame (the drift glows reach x≈777, so the photo
+    # tore there). The fade overlay therefore jiggles sideways, dirtying the whole photo every frame;
+    # it is wider than the clip and its gradient only varies in y, so nothing visible moves.
+    p.append('<style>.repaint { animation: repaint 1s linear infinite alternate; } @keyframes repaint { to { transform: translateX(2px); } }</style>')
+    p.append(f'<g clip-path="url(#ph)"><image href="@img/konata.webp" x="595" y="1" width="277" height="402" preserveAspectRatio="xMidYMid slice"/><rect class="repaint" x="591" y="1" width="285" height="402" fill="url(#phFade)"/></g>')
     p.append(f'<rect x="595.5" y="1.5" width="276" height="401" rx="7.5" fill="none" stroke="{INK}" stroke-opacity=".1"/>')
     p.append('<rect x="596.5" y="2.5" width="274" height="399" rx="6.5" fill="none" stroke="url(#rim)" stroke-width="1.2"/>')
     # stack, one line
