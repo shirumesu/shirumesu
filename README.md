@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://gitprofile.shiying.workers.dev/visitor.svg?theme=dark"><img width="100%" alt="✿ あなたは …… 人目の訪問者です。 ✿" src="https://gitprofile.shiying.workers.dev/visitor.svg"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="resource/banner-dark.svg"><img width="100%" alt="shirumesu's notebook · Last updated 2026-12-08" src="resource/banner.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="resource/banner-dark.svg"><img width="100%" alt="shirumesu's notebook · Last updated 2026-12-21" src="resource/banner.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="resource/title-about-dark.svg"><img width="100%" alt="about me" src="resource/title-about.svg"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="resource/about-dark.svg"><img width="100%" alt="吾辈是希露梅斯，别看我这样子，其实我之前是个二次元.jpg。虽然从来没有认可过自己的技术……但姑且就认为是技术宅吧！毕竟去异世界这种事说不定也会发生哦。总而言之，我在做一些有趣的事，让我觉得开心的事，如果让你也觉得有趣就再好不过了。The truth shall make you free. —— John 8:32" src="resource/about.svg"></picture>

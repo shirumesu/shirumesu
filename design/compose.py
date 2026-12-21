@@ -45,7 +45,7 @@ DARK_MAP = [
 ]
 META, BODY, HEAD, DISP = 12, 15, 20, 32
 SOFT = ".7"  # secondary text opacity (4.7:1 on paper, AA for 12px meta text)
-LAST_UPDATED = "2026.12.08 Tue."
+LAST_UPDATED = "2026.12.21 Mon."
 
 STYLE = """<style>
     .drift { animation: drift 22s ease-in-out infinite; }
